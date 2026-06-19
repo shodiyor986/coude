@@ -2,517 +2,708 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>WebCraft Pro — Veb Ilova Yaratuvchi Platforma</title>
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>">
-  
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
-  
-  <!-- Icons -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebCraft Pro v2.0 - Multi-Page Builder</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- ===== GLOBAL STYLES ===== -->
   <link rel="stylesheet" href="style.css">
-  
-  <!-- ===== MODULE STYLES ===== -->
-  <link rel="stylesheet" href="modules/canvas/canvas.css">
-  <link rel="stylesheet" href="modules/left-panel/left-panel.css">
-  <link rel="stylesheet" href="modules/right-panel/right-panel.css">
-  <link rel="stylesheet" href="modules/modal/modal.css">
-  <link rel="stylesheet" href="modules/terminal/terminal.css">
-  <link rel="stylesheet" href="modules/toast/toast.css">
-  
-  <!-- ===== PROPERTY PANEL STYLES ===== -->
-  <link rel="stylesheet" href="properties/common/common.css">
-  <link rel="stylesheet" href="properties/image-prop/image-prop.css">
-  <link rel="stylesheet" href="properties/video-prop/video-prop.css">
-  <link rel="stylesheet" href="properties/button-prop/button-prop.css">
-  
 </head>
 <body>
 
-<!-- ============================================
-     NAVBAR (Yuqori panel)
-     ============================================ -->
-<header class="navbar" id="navbar">
+<!-- NAVBAR -->
+<header class="navbar">
   <div class="navbar-left">
-    <button class="panel-toggle-btn" id="toggleLeftPanel" title="Chap panelni yopish/ochish">
-      <i class="fas fa-chevron-left" id="leftPanelIcon"></i>
-    </button>
-    <div class="logo" id="logoBtn" title="Yangi loyiha">
-      <span class="logo-icon">⬡</span>
-      <span class="logo-text">WebCraft <span class="logo-pro">Pro</span></span>
-    </div>
-    <div class="project-name-wrap">
-      <input type="text" id="projectName" class="project-name-input" value="Mening Loyiham" placeholder="Loyiha nomi">
-      <span class="edit-icon"><i class="fas fa-pen"></i></span>
-    </div>
+    <button class="panel-toggle-btn" onclick="toggleLeftPanel()"><i class="fas fa-chevron-left"></i></button>
+    <div class="logo" onclick="newProject()"><span>⬡</span> WebCraft <span class="pro">Pro</span></div>
+    <input type="text" id="projectName" class="project-name" value="Mening Loyiham" onchange="updateProjectName(this.value)">
   </div>
-
   <div class="navbar-center">
-    <button class="nav-btn active" data-view="design"><i class="fas fa-palette"></i> <span>Dizayn</span></button>
-    <button class="nav-btn" data-view="code"><i class="fas fa-code"></i> <span>Kod</span></button>
-    <button class="nav-btn" data-view="preview"><i class="fas fa-eye"></i> <span>Ko'rinish</span></button>
-    <button class="nav-btn" data-view="data"><i class="fas fa-database"></i> <span>Ma'lumotlar</span></button>
-    <button class="nav-btn" data-view="pages"><i class="fas fa-file-alt"></i> <span>Sahifalar</span></button>
+    <button class="nav-btn active" onclick="switchView('design')"><i class="fas fa-palette"></i> Dizayn</button>
+    <button class="nav-btn" onclick="switchView('code')"><i class="fas fa-code"></i> Kod</button>
+    <button class="nav-btn" onclick="switchView('preview')"><i class="fas fa-eye"></i> Ko'rinish</button>
+    <button class="nav-btn" onclick="switchView('data')"><i class="fas fa-database"></i> Ma'lumotlar</button>
+    <button class="nav-btn" onclick="switchView('pages')"><i class="fas fa-file-alt"></i> Sahifalar</button>
   </div>
-
   <div class="navbar-right">
-    <button class="btn-secondary" id="saveBtn" title="Saqlash (Ctrl+S)">
-      <i class="fas fa-save"></i> <span>Saqlash</span>
-    </button>
-    <button class="btn-secondary" id="exportBtn" title="Eksport qilish">
-      <i class="fas fa-download"></i> <span>Export</span>
-    </button>
-    <button class="btn-primary" id="publishBtn" title="Nashr qilish">
-      <i class="fas fa-rocket"></i> <span>Nashr</span>
-    </button>
-    <button class="btn-secondary" id="apiSettingsBtn" title="API sozlamalari">
-      <i class="fas fa-key"></i>
-    </button>
-    <div class="user-avatar" id="userMenuBtn" title="Foydalanuvchi menyusi">
-      <i class="fas fa-user"></i>
-    </div>
-    <button class="panel-toggle-btn" id="toggleRightPanel" title="O'ng panelni yopish/ochish">
-      <i class="fas fa-chevron-right" id="rightPanelIcon"></i>
-    </button>
+    <button class="btn-secondary" onclick="saveProject()"><i class="fas fa-save"></i> Saqlash</button>
+    <button class="btn-secondary" onclick="openExportModal()"><i class="fas fa-download"></i> Export</button>
+    <button class="btn-primary" onclick="publishProject()"><i class="fas fa-rocket"></i> Nashr</button>
   </div>
 </header>
 
-<!-- ============================================
-     MAIN CONTAINER (3 panel layout)
-     ============================================ -->
-<div class="main-container" id="mainContainer">
-  
-  <!-- ===== LEFT PANEL (Elementlar) ===== -->
+<div class="main-container">
+  <!-- LEFT PANEL -->
   <aside class="panel-left" id="leftPanel">
-    <div class="panel-header">
-      <span><i class="fas fa-cubes"></i> Elementlar</span>
-      <button class="panel-close" id="closeLeftPanel">
-        <i class="fas fa-times"></i>
-      </button>
-    </div>
-    <div class="panel-search">
-      <input type="text" id="elementSearch" class="search-input" placeholder="🔍 Element qidirish...">
-    </div>
-    <div class="elements-container" id="elementsContainer">
-      <div class="loading-spinner"></div>
-    </div>
+    <div class="panel-header"><i class="fas fa-cubes"></i> Elementlar</div>
+    <input type="text" class="search-input" placeholder="🔍 Qidirish..." oninput="filterElements(this.value)">
+    <div class="elements-container" id="elementsContainer"></div>
   </aside>
 
-  <!-- ===== CANVAS CONTAINER (Ish maydoni) ===== -->
-  <main class="canvas-container" id="canvasContainer">
+  <!-- CANVAS -->
+  <main class="canvas-container">
     <div class="canvas-toolbar">
       <div class="toolbar-left">
-        <button class="tool-btn active" id="toolSelect" title="Tanlash" data-tool="select">
-          <i class="fas fa-mouse-pointer"></i>
-        </button>
-        <button class="tool-btn" id="toolHand" title="Harakatlantirish" data-tool="hand">
-          <i class="fas fa-hand-peace"></i>
-        </button>
-        <div class="separator"></div>
-        <button class="tool-btn" id="undoBtn" title="Orqaga (Ctrl+Z)">
-          <i class="fas fa-undo-alt"></i>
-        </button>
-        <button class="tool-btn" id="redoBtn" title="Oldinga (Ctrl+Y)">
-          <i class="fas fa-redo-alt"></i>
-        </button>
-        <div class="separator"></div>
-        <button class="tool-btn" id="deleteBtn" title="O'chirish">
-          <i class="fas fa-trash-alt"></i>
-        </button>
-        <button class="tool-btn" id="duplicateBtn" title="Nusxa olish">
-          <i class="fas fa-copy"></i>
-        </button>
-        <div class="separator"></div>
-        <button class="tool-btn" id="gridBtn" title="Grid">
-          <i class="fas fa-th"></i>
-        </button>
-        <button class="tool-btn" id="toggleTerminalBtn" title="Terminal">
-          <i class="fas fa-terminal"></i>
-        </button>
+        <button class="tool-btn active" onclick="setTool('select')"><i class="fas fa-mouse-pointer"></i></button>
+        <button class="tool-btn" onclick="undoAction()"><i class="fas fa-undo"></i></button>
+        <button class="tool-btn" onclick="redoAction()"><i class="fas fa-redo"></i></button>
+        <button class="tool-btn" onclick="deleteSelected()"><i class="fas fa-trash"></i></button>
       </div>
-
       <div class="toolbar-center">
-        <span class="toolbar-label"><i class="fas fa-arrows-alt-h"></i></span>
-        <select id="canvasSizeSelect" class="canvas-size-select">
+        <select id="canvasSizeSelect" onchange="changeCanvasSize(this.value)">
           <option value="1280">Desktop (1280px)</option>
           <option value="1024">Laptop (1024px)</option>
           <option value="768">Tablet (768px)</option>
           <option value="375">Mobile (375px)</option>
         </select>
-        <select id="animationSelect" class="canvas-size-select">
-          <option value="">✨ Animatsiya</option>
-          <option value="fadeIn">Fade In</option>
-          <option value="slideIn">Slide In</option>
-          <option value="bounce">Bounce</option>
-          <option value="pulse">Pulse</option>
-          <option value="spin">Spin</option>
-        </select>
       </div>
-
       <div class="toolbar-right">
-        <button class="tool-btn" id="zoomOutBtn" title="Kichraytirish">
-          <i class="fas fa-search-minus"></i>
-        </button>
-        <span class="zoom-level" id="zoomLevel">100%</span>
-        <button class="tool-btn" id="zoomInBtn" title="Kattalashtirish">
-          <i class="fas fa-search-plus"></i>
-        </button>
-        <button class="tool-btn" id="resetZoomBtn" title="Zoomni tiklash">
-          <i class="fas fa-expand"></i>
-        </button>
+        <button class="tool-btn" onclick="zoomOut()"><i class="fas fa-search-minus"></i></button>
+        <span id="zoomLevel">100%</span>
+        <button class="tool-btn" onclick="zoomIn()"><i class="fas fa-search-plus"></i></button>
       </div>
     </div>
-
-    <div class="canvas-wrapper" id="canvasWrapper">
-      <div class="canvas" id="canvas">
-        <div class="canvas-empty-hint" id="canvasEmptyHint">
-          <div class="hint-icon"><i class="fas fa-hand-peace"></i></div>
-          <p>Elementlarni shu yerga tortib tashlang</p>
-          <span>Chap paneldan element tanlang va canvas ga torting</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Terminal panel -->
-    <div class="terminal-panel" id="terminalPanel" style="display:none">
-      <div class="terminal-header">
-        <span><i class="fas fa-terminal"></i> Terminal</span>
-        <button class="terminal-close" id="closeTerminal">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="terminal-body" id="terminalBody">
-        <div class="terminal-line terminal-success">WebCraft Pro v2.0 ishga tushdi ✓</div>
-        <div class="terminal-line">Loyiha: <span id="terminalProjectName">Mening Loyiham</span></div>
-        <div class="terminal-line">Elementlar: <span id="terminalElementCount">0</span></div>
-        <div class="terminal-input-line">
-          <span class="terminal-prompt">$</span>
-          <input type="text" id="terminalInput" class="terminal-input" placeholder="Buyruq kiriting... (help)">
-        </div>
-      </div>
-    </div>
+    <div class="canvas-wrapper"><div class="canvas" id="canvas" ondrop="onCanvasDrop(event)" ondragover="onCanvasDragOver(event)"></div></div>
   </main>
 
-  <!-- ===== RIGHT PANEL (Xususiyatlar) ===== -->
+  <!-- RIGHT PANEL -->
   <aside class="panel-right" id="rightPanel">
-    <div class="panel-header">
-      <button class="panel-close" id="closeRightPanel">
-        <i class="fas fa-times"></i>
-      </button>
-      <span><i class="fas fa-sliders-h"></i> Xususiyatlar</span>
-    </div>
-    <div class="properties-container" id="propertiesContainer">
-      <div class="props-empty" id="propsEmpty">
-        <i class="fas fa-hand-point-up"></i>
-        <p>Element tanlang</p>
-        <span>Elementni tanlab uning xususiyatlarini o'zgartiring</span>
-      </div>
-    </div>
+    <div class="panel-header"><i class="fas fa-sliders-h"></i> Xususiyatlar</div>
+    <div id="propertiesContainer"><p class="empty-hint">Element tanlang</p></div>
   </aside>
-
 </div>
 
-<!-- ============================================
-     OVERLAYS (Code, Preview, Data, Pages)
-     ============================================ -->
-
-<!-- CODE VIEW -->
-<div class="view-overlay" id="codeView" style="display:none">
-  <div class="overlay-header">
-    <span><i class="fas fa-code"></i> Kod muharriri</span>
-    <button class="overlay-close" data-close="codeView">
-      <i class="fas fa-times"></i>
-    </button>
-  </div>
-  <div class="code-editor-layout">
-    <div class="code-tabs">
-      <button class="code-tab active" data-tab="html">
-        <i class="fab fa-html5"></i> HTML
-      </button>
-      <button class="code-tab" data-tab="css">
-        <i class="fab fa-css3-alt"></i> CSS
-      </button>
-      <button class="code-tab" data-tab="js">
-        <i class="fab fa-js"></i> JavaScript
-      </button>
-      <div class="code-tab-spacer"></div>
-      <button class="btn-secondary small" id="applyCodeBtn">
-        <i class="fas fa-check"></i> Qo'llash
-      </button>
-    </div>
-    <div class="code-editor-wrap">
-      <textarea class="code-editor" id="htmlEditor" placeholder="<!-- HTML kodingiz -->"></textarea>
-      <textarea class="code-editor" id="cssEditor" placeholder="/* CSS stillar */" style="display:none"></textarea>
-      <textarea class="code-editor" id="jsEditor" placeholder="// JavaScript" style="display:none"></textarea>
-    </div>
-  </div>
-</div>
-
-<!-- PREVIEW VIEW -->
-<div class="view-overlay" id="previewView" style="display:none">
-  <div class="overlay-header">
-    <span><i class="fas fa-eye"></i> Ko'rinish rejimi</span>
-    <button class="overlay-close" data-close="previewView">
-      <i class="fas fa-times"></i>
-    </button>
-  </div>
-  <div class="preview-toolbar">
-    <div class="preview-devices">
-      <button class="device-btn active" data-device="desktop" title="Desktop">
-        <i class="fas fa-desktop"></i>
-      </button>
-      <button class="device-btn" data-device="tablet" title="Tablet">
-        <i class="fas fa-tablet-alt"></i>
-      </button>
-      <button class="device-btn" data-device="mobile" title="Mobil">
-        <i class="fas fa-mobile-alt"></i>
-      </button>
-    </div>
-    <span class="preview-url"><i class="fas fa-link"></i> realtime-preview</span>
-    <button class="btn-secondary small" id="openFullPreviewBtn">
-      <i class="fas fa-external-link-alt"></i> To'liq ko'rish
-    </button>
-  </div>
-  <div class="preview-frame-wrap">
-    <iframe id="previewFrame" class="preview-frame" title="Preview" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
-  </div>
-</div>
-
-<!-- DATA VIEW -->
-<div class="view-overlay" id="dataView" style="display:none">
-  <div class="overlay-header">
-    <span><i class="fas fa-database"></i> Ma'lumotlar</span>
-    <button class="overlay-close" data-close="dataView">
-      <i class="fas fa-times"></i>
-    </button>
-  </div>
-  <div class="data-layout">
-    <div class="data-sidebar">
-      <div class="section-label"><i class="fas fa-plug"></i> SheetDB</div>
-      <div class="prop-group">
-        <label>API URL</label>
-        <input type="text" id="sheetdbUrl" class="prop-input" placeholder="https://sheetdb.io/api/v1/...">
-      </div>
-      <button class="btn-primary full-width" id="connectSheetDBBtn">
-        <i class="fas fa-link"></i> Ulash
-      </button>
-      <div class="connection-status" id="connectionStatus"></div>
-    </div>
-    <div class="data-main">
-      <div class="data-toolbar">
-        <input type="text" class="search-input" id="dataSearchInput" style="max-width:260px" placeholder="🔍 Qidirish...">
-        <button class="btn-secondary small" id="exportCSVBtn">
-          <i class="fas fa-file-csv"></i> CSV
-        </button>
-      </div>
-      <div class="data-table-wrap">
-        <table class="data-table" id="dataTable">
-          <thead id="dataTableHead"></thead>
-          <tbody id="dataTableBody">
-            <tr>
-              <td colspan="10" class="empty-hint">SheetDB API URLni kiritib, "Ulash" tugmasini bosing</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- PAGES VIEW (YANGI FUNKSIYA) -->
+<!-- PAGES VIEW -->
 <div class="view-overlay" id="pagesView" style="display:none">
   <div class="overlay-header">
     <span><i class="fas fa-file-alt"></i> Sahifalar</span>
-    <button class="overlay-close" data-close="pagesView">
-      <i class="fas fa-times"></i>
-    </button>
+    <button class="overlay-close" onclick="switchView('design')">×</button>
   </div>
   <div class="pages-layout">
     <div class="pages-sidebar">
-      <button class="btn-primary full-width" id="addPageBtn">
-        <i class="fas fa-plus"></i> Yangi sahifa
-      </button>
-      <div class="pages-list" id="pagesList">
-        <!-- Pages will be rendered here -->
-      </div>
+      <button class="btn-primary full-width" onclick="addNewPage()"><i class="fas fa-plus"></i> Yangi sahifa</button>
+      <div class="pages-list" id="pagesList"></div>
     </div>
     <div class="pages-main">
       <div class="pages-toolbar">
-        <span class="current-page-name" id="currentPageName">Sahifa 1</span>
-        <div class="pages-actions">
-          <button class="btn-secondary small" id="renamePageBtn">
-            <i class="fas fa-edit"></i> O'zgartirish
-          </button>
-          <button class="btn-danger small" id="deletePageBtn">
-            <i class="fas fa-trash"></i> O'chirish
-          </button>
+        <span id="currentPageName">Sahifa 1</span>
+        <div>
+          <button class="btn-secondary small" onclick="renameCurrentPage()"><i class="fas fa-edit"></i> O'zgartirish</button>
+          <button class="btn-danger small" onclick="deleteCurrentPage()"><i class="fas fa-trash"></i> O'chirish</button>
         </div>
-      </div>
-      <div class="pages-preview" id="pagesPreview">
-        <p class="empty-hint">Sahifa ko'rinishi</p>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ============================================
-     MODALS
-     ============================================ -->
-
-<!-- API Settings Modal -->
-<div class="modal-overlay" id="apiModal" style="display:none">
+<!-- MODALS -->
+<div class="modal-overlay" id="exportModal" style="display:none" onclick="if(event.target===this)closeModal('exportModal')">
   <div class="modal">
-    <div class="modal-header">
-      <h3><i class="fas fa-key"></i> API Sozlamalari</h3>
-      <button class="modal-close" data-modal="apiModal">✕</button>
-    </div>
+    <div class="modal-header"><h3><i class="fas fa-download"></i> Export</h3><button onclick="closeModal('exportModal')">×</button></div>
     <div class="modal-body">
-      <div class="section-label">ImgBB</div>
-      <input type="text" id="modalImgbbKey" class="prop-input" placeholder="ImgBB API kaliti" style="margin-bottom:14px">
-      
-      <div class="section-label">OpenAI</div>
-      <input type="password" id="modalOpenAiKey" class="prop-input" placeholder="sk-..." style="margin-bottom:8px">
-      <select id="modalAiModel" class="prop-select" style="margin-bottom:14px">
-        <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
-        <option value="gpt-4">GPT-4</option>
-      </select>
-      
-      <div class="section-label">SheetDB</div>
-      <input type="text" id="modalSheetDbUrl" class="prop-input" placeholder="SheetDB API URL" style="margin-bottom:14px">
-      
-      <button class="btn-primary full-width" id="saveAllApiBtn">
-        <i class="fas fa-save"></i> Barcha sozlamalarni saqlash
-      </button>
+      <button class="btn-primary full-width" onclick="exportAs('html')"><i class="fas fa-file-code"></i> HTML</button>
+      <button class="btn-secondary full-width" onclick="exportAs('json')"><i class="fas fa-code"></i> JSON</button>
     </div>
   </div>
 </div>
 
-<!-- Export Modal -->
-<div class="modal-overlay" id="exportModal" style="display:none">
-  <div class="modal">
-    <div class="modal-header">
-      <h3><i class="fas fa-download"></i> Loyihani eksport qilish</h3>
-      <button class="modal-close" data-modal="exportModal">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="export-options">
-        <div class="export-option" data-export="html">
-          <i class="fas fa-file-code export-icon"></i>
-          <strong>HTML fayl</strong>
-          <p>Yagona HTML fayl</p>
-        </div>
-        <div class="export-option" data-export="json">
-          <i class="fas fa-code-branch export-icon"></i>
-          <strong>JSON loyiha</strong>
-          <p>Keyinchalik tahrir</p>
-        </div>
-        <div class="export-option" data-export="copy">
-          <i class="fas fa-clipboard export-icon"></i>
-          <strong>Kod nusxalash</strong>
-          <p>Clipboard ga</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- User Menu Modal -->
-<div class="modal-overlay" id="userMenuModal" style="display:none">
-  <div class="modal" style="max-width:300px">
-    <div class="modal-header">
-      <h3><i class="fas fa-user-circle"></i> Foydalanuvchi</h3>
-      <button class="modal-close" data-modal="userMenuModal">✕</button>
-    </div>
-    <div class="modal-body">
-      <button class="btn-secondary full-width" id="statsBtn">
-        <i class="fas fa-chart-bar"></i> Statistika
-      </button>
-      <button class="btn-primary full-width mt-8" id="newProjectBtn">
-        <i class="fas fa-plus"></i> Yangi loyiha
-      </button>
-      <button class="btn-danger full-width mt-8" id="clearCanvasBtn">
-        <i class="fas fa-trash"></i> Canvasni tozalash
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- Context Menu -->
-<div class="context-menu" id="contextMenu" style="display:none">
-  <div class="ctx-item" data-action="duplicate">
-    <i class="fas fa-copy"></i> Nusxa olish
-  </div>
-  <div class="ctx-separator"></div>
-  <div class="ctx-item" data-action="front">
-    <i class="fas fa-level-up-alt"></i> Yuqoriga
-  </div>
-  <div class="ctx-item" data-action="back">
-    <i class="fas fa-level-down-alt"></i> Pastga
-  </div>
-  <div class="ctx-separator"></div>
-  <div class="ctx-item danger" data-action="delete">
-    <i class="fas fa-trash-alt"></i> O'chirish
-  </div>
-</div>
-
-<!-- Toast Container -->
 <div class="toast-container" id="toastContainer"></div>
 
-<!-- Drag Ghost -->
-<div class="drag-ghost" id="dragGhost" style="display:none"></div>
-
-<!-- ============================================
-     JAVASCRIPT MODULES
-     ============================================ -->
-
-<!-- Core utilities -->
-<script src="utils/helpers.js"></script>
-<script src="utils/storage.js"></script>
-<script src="utils/validators.js"></script>
-<script src="utils/history.js"></script>
-<script src="utils/drag-drop.js"></script>
-<script src="utils/resize.js"></script>
-<script src="utils/export.js"></script>
-
-<!-- Core application -->
-<script src="core/config.js"></script>
-<script src="core/app.js"></script>
-
-<!-- Modules -->
-<script src="modules/canvas/canvas.js"></script>
-<script src="modules/left-panel/left-panel.js"></script>
-<script src="modules/right-panel/right-panel.js"></script>
-<script src="modules/modal/modal.js"></script>
-<script src="modules/terminal/terminal.js"></script>
-<script src="modules/toast/toast.js"></script>
-
-<!-- Element base -->
-<script src="elements/element-base.js"></script>
-
-<!-- Properties -->
-<script src="properties/prop-base.js"></script>
-
-<!-- API integrations -->
-<script src="api/sheetdb-api.js"></script>
-<script src="api/imgbb-api.js"></script>
-<script src="api/openai-api.js"></script>
-
-<!-- Initialize App -->
 <script>
-  // App initialization happens in core/app.js after all modules are loaded
-  document.addEventListener('DOMContentLoaded', () => {
-    if (typeof WebCraftApp !== 'undefined') {
-      WebCraftApp.init();
-    } else {
-      console.error('WebCraftApp not loaded!');
-    }
-  });
-</script>
 
+// ===== STATE =====
+let state = {
+  elements: [],
+  selected: null,
+  tool: 'select',
+  zoom: 1,
+  history: [],
+  historyIndex: -1,
+  projectName: 'Mening Loyiham',
+  pages: [{ id: 'page-1', name: 'Sahifa 1', elements: [] }],
+  currentPageId: 'page-1',
+  pageCounter: 1
+};
+
+// ===== ELEMENTS DEFINITION =====
+const ELEMENTS = [
+  { category: 'Asosiy', items: [
+    { type: 'text', icon: 'fas fa-font', label: 'Matn' },
+    { type: 'heading', icon: 'fas fa-heading', label: 'Sarlavha' },
+    { type: 'button', icon: 'fas fa-hand-pointer', label: 'Tugma' },
+    { type: 'image', icon: 'fas fa-image', label: 'Rasm' },
+    { type: 'container', icon: 'fas fa-square', label: 'Konteyner' },
+  ]},
+  { category: 'Media', items: [
+    { type: 'video', icon: 'fas fa-video', label: 'Video' },
+    { type: 'icon', icon: 'fas fa-star', label: 'Ikonka' },
+    { type: 'gallery', icon: 'fas fa-th-large', label: 'Galereya' },
+  ]},
+  { category: 'Navigatsiya', items: [
+    { type: 'navbar', icon: 'fas fa-bars', label: 'Navbar' },
+    { type: 'footer', icon: 'fas fa-shoe-prints', label: 'Footer' },
+    { type: 'hero', icon: 'fas fa-newspaper', label: 'Hero' },
+  ]},
+  { category: 'Forma', items: [
+    { type: 'input', icon: 'fas fa-keyboard', label: 'Input' },
+    { type: 'textarea', icon: 'fas fa-align-left', label: 'Textarea' },
+    { type: 'select', icon: 'fas fa-caret-square-down', label: 'Select' },
+    { type: 'checkbox', icon: 'fas fa-check-square', label: 'Checkbox' },
+    { type: 'login', icon: 'fas fa-sign-in-alt', label: 'Login' },
+  ]},
+  { category: 'Kontent', items: [
+    { type: 'card', icon: 'fas fa-id-card', label: 'Karta' },
+    { type: 'product', icon: 'fas fa-shopping-cart', label: 'Mahsulot' },
+    { type: 'testimonial', icon: 'fas fa-quote-left', label: 'Fikr' },
+    { type: 'faq', icon: 'fas fa-question-circle', label: 'FAQ' },
+    { type: 'counter', icon: 'fas fa-tachometer-alt', label: 'Hisoblagich' },
+    { type: 'social', icon: 'fas fa-share-alt', label: 'Ijtimoiy' },
+    { type: 'chart', icon: 'fas fa-chart-bar', label: 'Grafik' },
+    { type: 'map', icon: 'fas fa-map-marker-alt', label: 'Xarita' },
+    { type: 'aichat', icon: 'fas fa-robot', label: 'AI Chat' },
+  ]},
+];
+
+let elCounter = 0;
+
+// ===== ELEMENT HTML TEMPLATES =====
+function getElementHTML(type) {
+  const t = {
+    text: `<p style="padding:8px;color:#333">Matn yozing...</p>`,
+    heading: `<h2 style="padding:8px;color:#111">Sarlavha</h2>`,
+    button: `<button style="background:#4f7bff;color:#fff;border:none;padding:10px 24px;border-radius:8px;cursor:pointer;width:100%">Tugma</button>`,
+    image: `<img src="https://picsum.photos/300/200" style="width:100%;height:100%;object-fit:cover">`,
+    container: `<div style="width:100%;height:100%;background:#f8fafc;border:2px dashed #cbd5e0;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#94a3b8">Konteyner</div>`,
+    video: `<div style="background:#000;width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:4px"><i class="fas fa-play-circle" style="color:#fff;font-size:40px"></i></div>`,
+    icon: `<i class="fas fa-star" style="font-size:36px;color:#f5c542"></i>`,
+    gallery: `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">${Array(6).fill().map((_,i)=>`<img src="https://picsum.photos/80/60?${i}" style="width:100%;height:60px;object-fit:cover">`).join('')}</div>`,
+    navbar: `<nav style="background:#1e293b;padding:12px 20px;display:flex;justify-content:space-between;width:100%"><span style="color:#fff;font-weight:700">Logo</span><div style="display:flex;gap:16px;color:#94a3b8">Menyu</div></nav>`,
+    footer: `<footer style="background:#0f172a;padding:20px;text-align:center;color:#64748b;width:100%">© 2024 WebCraft Pro</footer>`,
+    hero: `<div style="background:linear-gradient(135deg,#667eea,#764ba2);padding:40px;text-align:center;width:100%"><h1 style="color:#fff;font-size:32px;margin-bottom:12px">Asosiy Sarlavha</h1><p style="color:rgba(255,255,255,0.8);margin-bottom:20px">Tavsif</p></div>`,
+    input: `<div><label style="display:block;font-size:12px;margin-bottom:4px">Maydon</label><input type="text" placeholder="Kiriting..." style="width:100%;padding:8px;border:1px solid #d1d5db;border-radius:6px"></div>`,
+    textarea: `<div><label style="display:block;font-size:12px;margin-bottom:4px">Xabar</label><textarea placeholder="Yozing..." style="width:100%;height:80px;padding:8px;border:1px solid #d1d5db;border-radius:6px"></textarea></div>`,
+    select: `<div><label style="display:block;font-size:12px;margin-bottom:4px">Tanlash</label><select style="width:100%;padding:8px;border:1px solid #d1d5db;border-radius:6px"><option>Variant 1</option><option>Variant 2</option></select></div>`,
+    checkbox: `<label style="display:flex;align-items:center;gap:8px"><input type="checkbox"> Shartni qabul qilaman</label>`,
+    login: `<div style="background:#fff;padding:24px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.1)"><h3 style="margin-bottom:16px">Kirish</h3><input type="email" placeholder="Email" style="width:100%;padding:9px;border:1px solid #e2e8f0;border-radius:6px;margin-bottom:10px"><input type="password" placeholder="Parol" style="width:100%;padding:9px;border:1px solid #e2e8f0;border-radius:6px;margin-bottom:14px"><button style="width:100%;background:#4f7bff;color:#fff;border:none;padding:10px;border-radius:6px;cursor:pointer">Kirish</button></div>`,
+    card: `<div style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.1)"><img src="https://picsum.photos/300/150" style="width:100%;height:130px;object-fit:cover"><div style="padding:14px"><h4>Karta</h4><p style="font-size:12px;color:#64748b">Tavsif</p></div></div>`,
+    product: `<div style="background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.1);padding:14px"><img src="https://picsum.photos/200/150" style="width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:10px"><h4>Mahsulot</h4><div style="color:#4f7bff;font-weight:800">99 000 so'm</div></div>`,
+    testimonial: `<div style="background:#f8fafc;border-radius:12px;padding:20px;border-left:4px solid #4f7bff"><p style="margin-bottom:12px">"Bu platforma juda zo'r!"</p><div style="font-weight:700">Foydalanuvchi</div></div>`,
+    faq: `<div><h4 style="margin-bottom:12px">FAQ</h4><div style="border-top:1px solid #e2e8f0;padding:10px 0">Savol 1</div><div style="border-top:1px solid #e2e8f0;padding:10px 0">Savol 2</div></div>`,
+    counter: `<div style="text-align:center;padding:16px"><div style="font-size:48px;font-weight:900;color:#4f7bff">1,234</div><div style="color:#64748b;margin-top:6px">Foydalanuvchilar</div></div>`,
+    social: `<div style="display:flex;gap:10px;padding:8px"><a style="width:36px;height:36px;background:#1877f2;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff"><i class="fab fa-facebook-f"></i></a><a style="width:36px;height:36px;background:#1da1f2;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff"><i class="fab fa-twitter"></i></a></div>`,
+    chart: `<div style="background:#1e293b;border-radius:8px;padding:16px;height:100%;display:flex;align-items:center;justify-content:center;color:#94a3b8"><i class="fas fa-chart-bar" style="font-size:32px"></i></div>`,
+    map: `<div style="background:#e2e8f0;border-radius:8px;height:100%;display:flex;align-items:center;justify-content:center;color:#64748b"><i class="fas fa-map-marker-alt" style="font-size:32px;color:#ef4444"></i></div>`,
+    aichat: `<div style="background:#0f172a;border-radius:12px;padding:16px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;color:#e8ecf4"><i class="fas fa-robot" style="color:#4f7bff"></i> AI Yordamchi</div><div style="background:#1e293b;border-radius:8px;padding:10px;font-size:12px;color:#94a3b8">Salom!</div></div>`,
+  };
+  return t[type] || `<div style="padding:20px;text-align:center">${type}</div>`;
+}
+
+function getDefaultSize(type) {
+  const sizes = {text:300,heading:400,button:150,image:300,container:350,video:400,icon:60,gallery:320,navbar:600,footer:600,hero:600,input:280,textarea:280,select:200,checkbox:200,login:280,card:220,product:200,testimonial:340,faq:340,counter:160,social:200,chart:350,map:380,aichat:280};
+  const heights = {text:80,heading:60,button:44,image:200,container:200,video:220,icon:60,gallery:180,navbar:56,footer:60,hero:220,input:70,textarea:120,select:70,checkbox:40,login:240,card:260,product:280,testimonial:140,faq:140,counter:100,social:60,chart:200,map:220,aichat:160};
+  return{w:sizes[type]||280,h:heights[type]||120};
+}
+
+
+// ===== INIT =====
+window.addEventListener('DOMContentLoaded', () => {
+  loadElementsPanel();
+  loadProject();
+  loadPagesView();
+  document.addEventListener('keydown', handleKeyboard);
+});
+
+// ===== LOAD ELEMENTS PANEL =====
+function loadElementsPanel() {
+  const container = document.getElementById('elementsContainer');
+  container.innerHTML = '';
+  ELEMENTS.forEach(cat => {
+    const catDiv = document.createElement('div');
+    catDiv.className = 'element-category';
+    const catLabel = document.createElement('div');
+    catLabel.className = 'category-label';
+    catLabel.innerHTML = `<i class="fas fa-caret-right"></i> ${cat.category}`;
+    catLabel.onclick = () => catDiv.classList.toggle('open');
+    catDiv.appendChild(catLabel);
+    const itemsDiv = document.createElement('div');
+    itemsDiv.className = 'category-items';
+    cat.items.forEach(item => {
+      const el = document.createElement('div');
+      el.className = 'element-item';
+      el.draggable = true;
+      el.innerHTML = `<i class="${item.icon}"></i> <span>${item.label}</span>`;
+      el.ondragstart = (e) => {
+        e.dataTransfer.setData('type', item.type);
+        e.dataTransfer.effectAllowed = 'copy';
+      };
+      el.onclick = () => addElementToCanvas(item.type, {x: 50, y: 50});
+      itemsDiv.appendChild(el);
+    });
+    catDiv.appendChild(itemsDiv);
+    container.appendChild(catDiv);
+  });
+}
+
+function filterElements(query) {
+  const items = document.querySelectorAll('.element-item');
+  items.forEach(item => {
+    const text = item.textContent.toLowerCase();
+    item.style.display = text.includes(query.toLowerCase()) ? 'flex' : 'none';
+  });
+}
+
+// ===== CANVAS DROP =====
+function onCanvasDragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'copy';
+}
+
+function onCanvasDrop(e) {
+  e.preventDefault();
+  const type = e.dataTransfer.getData('type');
+  if (!type) return;
+  const canvas = document.getElementById('canvas');
+  const rect = canvas.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / state.zoom;
+  const y = (e.clientY - rect.top) / state.zoom;
+  addElementToCanvas(type, {x, y});
+}
+
+// ===== ADD ELEMENT TO CANVAS =====
+function addElementToCanvas(type, pos) {
+  elCounter++;
+  const size = getDefaultSize(type);
+  const el = {
+    id: `el-${elCounter}`,
+    type,
+    x: pos.x,
+    y: pos.y,
+    w: size.w,
+    h: size.h,
+    html: getElementHTML(type),
+    styles: {}
+  };
+  getCurrentPage().elements.push(el);
+  renderCanvas();
+  selectElement(el.id);
+  saveHistory();
+  showToast('Element qo\'shildi', 'success');
+}
+
+// ===== RENDER CANVAS =====
+function renderCanvas() {
+  const canvas = document.getElementById('canvas');
+  const page = getCurrentPage();
+  canvas.innerHTML = '';
+  page.elements.forEach(el => {
+    const div = document.createElement('div');
+    div.className = 'canvas-element' + (state.selected === el.id ? ' selected' : '');
+    div.id = el.id;
+    div.style.left = el.x + 'px';
+    div.style.top = el.y + 'px';
+    div.style.width = el.w + 'px';
+    div.style.height = el.h + 'px';
+    div.innerHTML = el.html;
+    div.onclick = (e) => {
+      e.stopPropagation();
+      selectElement(el.id);
+    };
+    div.onmousedown = (e) => {
+      if (e.target !== div) return;
+      startDrag(e, el.id);
+    };
+    canvas.appendChild(div);
+  });
+}
+
+// ===== DRAG ELEMENT =====
+let dragState = null;
+
+function startDrag(e, elId) {
+  if (state.tool !== 'select') return;
+  e.preventDefault();
+  const el = getElementById(elId);
+  if (!el) return;
+  selectElement(elId);
+  dragState = {
+    elId,
+    startX: e.clientX,
+    startY: e.clientY,
+    origX: el.x,
+    origY: el.y
+  };
+  document.addEventListener('mousemove', onDragMove);
+  document.addEventListener('mouseup', onDragEnd);
+}
+
+function onDragMove(e) {
+  if (!dragState) return;
+  const dx = (e.clientX - dragState.startX) / state.zoom;
+  const dy = (e.clientY - dragState.startY) / state.zoom;
+  const el = getElementById(dragState.elId);
+  if (!el) return;
+  el.x = dragState.origX + dx;
+  el.y = dragState.origY + dy;
+  renderCanvas();
+}
+
+function onDragEnd() {
+  if (dragState) {
+    saveHistory();
+    dragState = null;
+  }
+  document.removeEventListener('mousemove', onDragMove);
+  document.removeEventListener('mouseup', onDragEnd);
+}
+
+// ===== SELECT ELEMENT =====
+function selectElement(id) {
+  state.selected = id;
+  renderCanvas();
+  loadPropertiesPanel();
+}
+
+// ===== GET ELEMENT BY ID =====
+function getElementById(id) {
+  const page = getCurrentPage();
+  return page.elements.find(e => e.id === id);
+}
+
+// ===== LOAD PROPERTIES PANEL =====
+function loadPropertiesPanel() {
+  const container = document.getElementById('propertiesContainer');
+  if (!state.selected) {
+    container.innerHTML = '<p class="empty-hint">Element tanlang</p>';
+    return;
+  }
+  const el = getElementById(state.selected);
+  if (!el) return;
+  container.innerHTML = `
+    <div class="prop-group">
+      <label>Turi</label>
+      <div class="prop-value">${el.type}</div>
+    </div>
+    <div class="prop-group">
+      <label>X</label>
+      <input type="number" class="prop-input" value="${Math.round(el.x)}" onchange="updateElementPos('x', this.value)">
+    </div>
+    <div class="prop-group">
+      <label>Y</label>
+      <input type="number" class="prop-input" value="${Math.round(el.y)}" onchange="updateElementPos('y', this.value)">
+    </div>
+    <div class="prop-group">
+      <label>Kenglik</label>
+      <input type="number" class="prop-input" value="${Math.round(el.w)}" onchange="updateElementSize('w', this.value)">
+    </div>
+    <div class="prop-group">
+      <label>Balandlik</label>
+      <input type="number" class="prop-input" value="${Math.round(el.h)}" onchange="updateElementSize('h', this.value)">
+    </div>
+  `;
+}
+
+function updateElementPos(axis, val) {
+  const el = getElementById(state.selected);
+  if (!el) return;
+  el[axis] = parseFloat(val);
+  renderCanvas();
+  saveHistory();
+}
+
+function updateElementSize(axis, val) {
+  const el = getElementById(state.selected);
+  if (!el) return;
+  el[axis] = parseFloat(val);
+  renderCanvas();
+  saveHistory();
+}
+
+// ===== DELETE ELEMENT =====
+function deleteSelected() {
+  if (!state.selected) return;
+  const page = getCurrentPage();
+  page.elements = page.elements.filter(e => e.id !== state.selected);
+  state.selected = null;
+  renderCanvas();
+  loadPropertiesPanel();
+  saveHistory();
+  showToast('Element o\'chirildi', 'info');
+}
+
+// ===== UNDO/REDO =====
+function saveHistory() {
+  const snapshot = JSON.stringify(state.pages);
+  if (state.historyIndex < state.history.length - 1) {
+    state.history = state.history.slice(0, state.historyIndex + 1);
+  }
+  state.history.push(snapshot);
+  state.historyIndex++;
+  if (state.history.length > 50) {
+    state.history.shift();
+    state.historyIndex--;
+  }
+}
+
+function undoAction() {
+  if (state.historyIndex > 0) {
+    state.historyIndex--;
+    state.pages = JSON.parse(state.history[state.historyIndex]);
+    renderCanvas();
+    showToast('Orqaga', 'info');
+  }
+}
+
+function redoAction() {
+  if (state.historyIndex < state.history.length - 1) {
+    state.historyIndex++;
+    state.pages = JSON.parse(state.history[state.historyIndex]);
+    renderCanvas();
+    showToast('Oldinga', 'info');
+  }
+}
+
+// ===== ZOOM =====
+function zoomIn() {
+  state.zoom = Math.min(state.zoom + 0.1, 2);
+  applyZoom();
+}
+
+function zoomOut() {
+  state.zoom = Math.max(state.zoom - 0.1, 0.5);
+  applyZoom();
+}
+
+function applyZoom() {
+  const canvas = document.getElementById('canvas');
+  canvas.style.transform = `scale(${state.zoom})`;
+  document.getElementById('zoomLevel').textContent = Math.round(state.zoom * 100) + '%';
+}
+
+
+// ===== PAGES MANAGEMENT (YANGI!) =====
+function getCurrentPage() {
+  return state.pages.find(p => p.id === state.currentPageId) || state.pages[0];
+}
+
+function addNewPage() {
+  state.pageCounter++;
+  const newPage = {
+    id: `page-${state.pageCounter}`,
+    name: `Sahifa ${state.pageCounter}`,
+    elements: []
+  };
+  state.pages.push(newPage);
+  state.currentPageId = newPage.id;
+  loadPagesView();
+  renderCanvas();
+  saveHistory();
+  showToast('Yangi sahifa qo\'shildi', 'success');
+}
+
+function switchPage(pageId) {
+  state.currentPageId = pageId;
+  state.selected = null;
+  loadPagesView();
+  renderCanvas();
+  loadPropertiesPanel();
+}
+
+function renameCurrentPage() {
+  const page = getCurrentPage();
+  const newName = prompt('Sahifa nomini kiriting:', page.name);
+  if (newName && newName.trim()) {
+    page.name = newName.trim();
+    loadPagesView();
+    showToast('Sahifa nomi o\'zgartirildi', 'success');
+  }
+}
+
+function deleteCurrentPage() {
+  if (state.pages.length <= 1) {
+    showToast('Kamida bitta sahifa bo\'lishi kerak', 'error');
+    return;
+  }
+  if (!confirm('Sahifani o\'chirishni xohlaysizmi?')) return;
+  const idx = state.pages.findIndex(p => p.id === state.currentPageId);
+  state.pages.splice(idx, 1);
+  state.currentPageId = state.pages[0].id;
+  loadPagesView();
+  renderCanvas();
+  saveHistory();
+  showToast('Sahifa o\'chirildi', 'info');
+}
+
+function loadPagesView() {
+  const list = document.getElementById('pagesList');
+  if (!list) return;
+  list.innerHTML = '';
+  state.pages.forEach(page => {
+    const item = document.createElement('div');
+    item.className = 'page-item' + (page.id === state.currentPageId ? ' active' : '');
+    item.innerHTML = `<i class="fas fa-file"></i> <span>${page.name}</span>`;
+    item.onclick = () => switchPage(page.id);
+    list.appendChild(item);
+  });
+  const nameEl = document.getElementById('currentPageName');
+  if (nameEl) nameEl.textContent = getCurrentPage().name;
+}
+
+// ===== TOOL =====
+function setTool(tool) {
+  state.tool = tool;
+  document.querySelectorAll('.tool-btn').forEach(btn => btn.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+
+// ===== CANVAS SIZE =====
+function changeCanvasSize(width) {
+  document.getElementById('canvas').style.width = width + 'px';
+}
+
+// ===== TOGGLE PANELS =====
+function toggleLeftPanel() {
+  document.getElementById('leftPanel').classList.toggle('collapsed');
+}
+
+function toggleRightPanel() {
+  document.getElementById('rightPanel').classList.toggle('collapsed');
+}
+
+// ===== VIEWS =====
+function switchView(view) {
+  document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.querySelectorAll('.view-overlay').forEach(v => v.style.display = 'none');
+  if (view === 'pages') {
+    document.getElementById('pagesView').style.display = 'block';
+    loadPagesView();
+  }
+}
+
+// ===== MODALS =====
+function openExportModal() {
+  document.getElementById('exportModal').style.display = 'flex';
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+function exportAs(type) {
+  if (type === 'html') {
+    let html = '<html><head><meta charset="UTF-8"><title>' + state.projectName + '</title></head><body>';
+    state.pages.forEach(page => {
+      html += `<div id="${page.id}" style="position:relative;width:100%;min-height:100vh">`;
+      page.elements.forEach(el => {
+        html += `<div style="position:absolute;left:${el.x}px;top:${el.y}px;width:${el.w}px;height:${el.h}px">${el.html}</div>`;
+      });
+      html += '</div>';
+    });
+    html += '</body></html>';
+    const blob = new Blob([html], {type: 'text/html'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = state.projectName + '.html';
+    a.click();
+    showToast('HTML fayl yuklandi', 'success');
+    closeModal('exportModal');
+  } else if (type === 'json') {
+    const json = JSON.stringify(state, null, 2);
+    const blob = new Blob([json], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = state.projectName + '.json';
+    a.click();
+    showToast('JSON fayl yuklandi', 'success');
+    closeModal('exportModal');
+  }
+}
+
+// ===== PROJECT =====
+function updateProjectName(name) {
+  state.projectName = name;
+  saveProject();
+}
+
+function saveProject() {
+  localStorage.setItem('webcraft_project', JSON.stringify(state));
+  showToast('Loyiha saqlandi', 'success');
+}
+
+function loadProject() {
+  const saved = localStorage.getItem('webcraft_project');
+  if (saved) {
+    try {
+      const data = JSON.parse(saved);
+      state = data;
+      document.getElementById('projectName').value = state.projectName;
+      renderCanvas();
+      loadPagesView();
+    } catch (e) {}
+  }
+}
+
+function newProject() {
+  if (!confirm('Yangi loyiha boshlamoqchimisiz?')) return;
+  state = {
+    elements: [],
+    selected: null,
+    tool: 'select',
+    zoom: 1,
+    history: [],
+    historyIndex: -1,
+    projectName: 'Mening Loyiham',
+    pages: [{ id: 'page-1', name: 'Sahifa 1', elements: [] }],
+    currentPageId: 'page-1',
+    pageCounter: 1
+  };
+  elCounter = 0;
+  document.getElementById('projectName').value = state.projectName;
+  renderCanvas();
+  loadPagesView();
+  loadPropertiesPanel();
+  showToast('Yangi loyiha yaratildi', 'info');
+}
+
+function publishProject() {
+  showToast('Nashr funksiyasi tez kunda!', 'info');
+}
+
+// ===== KEYBOARD =====
+function handleKeyboard(e) {
+  if (e.ctrlKey && e.key === 's') {
+    e.preventDefault();
+    saveProject();
+  } else if (e.ctrlKey && e.key === 'z') {
+    e.preventDefault();
+    undoAction();
+  } else if (e.ctrlKey && e.key === 'y') {
+    e.preventDefault();
+    redoAction();
+  } else if (e.key === 'Delete' && state.selected) {
+    e.preventDefault();
+    deleteSelected();
+  }
+}
+
+// ===== TOAST =====
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  const icons = {success: 'check-circle', error: 'times-circle', info: 'info-circle'};
+  toast.innerHTML = `<i class="fas fa-${icons[type]}"></i> ${message}`;
+  container.appendChild(toast);
+  setTimeout(() => toast.classList.add('show'), 10);
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+
+</script>
 </body>
 </html>
