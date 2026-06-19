@@ -1,0 +1,63 @@
+/* ============================================
+   Terminal Module Styles
+   ============================================ */
+
+.terminal-panel {
+  animation: slideUpTerminal 0.3s ease;
+}
+
+@keyframes slideUpTerminal {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.terminal-header {
+  user-select: none;
+}
+
+.terminal-body {
+  font-family: var(--font-mono);
+  background: var(--bg-terminal);
+}
+
+.terminal-line {
+  animation: terminalLineFade 0.2s ease;
+}
+
+@keyframes terminalLineFade {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.terminal-command {
+  color: #ffab00;
+  font-weight: 600;
+}
+
+.terminal-success {
+  color: var(--success);
+}
+
+.terminal-error {
+  color: var(--error);
+}
+
+.terminal-info {
+  color: var(--accent);
+}
+
+.terminal-prompt {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.5; }
+}
+
+.terminal-input {
+  caret-color: var(--success);
+}
+
+.terminal-input:focus {
+  outline: none;
+}

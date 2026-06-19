@@ -1,0 +1,39 @@
+/* ============================================
+   Canvas Module Styles
+   ============================================ */
+
+.canvas-wrapper {
+  position: relative;
+}
+
+.canvas {
+  transition: transform 0.2s ease;
+}
+
+.canvas.drag-over {
+  outline: 3px dashed var(--accent);
+  outline-offset: 4px;
+  background-color: rgba(248, 250, 255, 0.5);
+  animation: dragPulse 1s ease-in-out infinite;
+}
+
+@keyframes dragPulse {
+  0%, 100% { outline-color: var(--accent); }
+  50% { outline-color: var(--accent-hover); }
+}
+
+.canvas.grid-enabled::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+    linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.canvas-element {
+  z-index: 1;
+}
